@@ -300,7 +300,7 @@ function WorkshopBanner() {
       {!narrow && dot}
       <span>InnerAtlas × Plyolife</span>
       {dot}
-      <span>29 November</span>
+      <span>6 December</span>
       {dot}
       <span style={{ display: 'inline-flex', alignItems: 'center', gap: 6, color: 'var(--trm-champagne)', borderBottom: '1px solid currentColor', paddingBottom: 1 }}>{narrow ? 'Explore' : 'Explore the workshop'} <span aria-hidden="true">→</span></span>
     </a>
@@ -308,7 +308,7 @@ function WorkshopBanner() {
 }
 function InnerAtlasSection() {
   const { Heading, Button } = DS; const Eyebrow = PlainEyebrow;
-  const meta = [['Date', 'Sunday, 29 November · 6:00 PM IST'], ['Duration', '70 minutes, live online'], ['In collaboration with', 'Plyolife'], ['Ticket', 'From ₹138']];
+  const meta = [['Date', 'Sunday, 6 December · 6:00 PM IST'], ['Duration', '70 minutes, live online'], ['In collaboration with', 'Plyolife'], ['Ticket', 'From ₹138']];
   const lbl = { fontSize: 14, color: 'var(--fg-3)' };
   return (
     <section id="inneratlas" style={{ background: 'var(--bg-sunken)', padding: 'var(--section-y) var(--gutter)' }}>

@@ -81,7 +81,7 @@ details[open] .faq-plus{transform:rotate(45deg)}
     </div>
     <div style="display:flex;flex-direction:column;gap:20px;animation:trmHeroOut2 linear both;animation-timeline:view();animation-range:exit 0% exit 100%;"><div style="display:flex;flex-direction:column;border:1px solid var(--border-on-inverse);border-radius:var(--radius-2);background:color-mix(in oklch, var(--trm-petrol-deep) 40%, transparent);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);animation:trmUp .7s cubic-bezier(.23,1,.32,1) 340ms both;">
       <dl style="margin:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));">
-        <div style="display:flex;flex-direction:column;gap:6px;padding:20px clamp(14px,2vw,22px);"><dt style="font-size:14px;color:var(--fg-on-inverse-2);">Date</dt><dd style="margin:0;font-family:var(--font-serif);font-size:clamp(17px,1.5vw,20px);line-height:1.2;">Sun, 29 Nov</dd></div>
+        <div style="display:flex;flex-direction:column;gap:6px;padding:20px clamp(14px,2vw,22px);"><dt style="font-size:14px;color:var(--fg-on-inverse-2);">Date</dt><dd style="margin:0;font-family:var(--font-serif);font-size:clamp(17px,1.5vw,20px);line-height:1.2;">Sun, 6 Dec</dd></div>
         <div style="display:flex;flex-direction:column;gap:6px;padding:20px clamp(14px,2vw,22px);border-left:1px solid var(--border-on-inverse);"><dt style="font-size:14px;color:var(--fg-on-inverse-2);">Time</dt><dd style="margin:0;font-family:var(--font-serif);font-size:clamp(17px,1.5vw,20px);line-height:1.2;">6:00 PM IST</dd></div>
         <div style="display:flex;flex-direction:column;gap:6px;padding:20px clamp(14px,2vw,22px);border-left:1px solid var(--border-on-inverse);"><dt style="font-size:14px;color:var(--fg-on-inverse-2);">Format</dt><dd style="margin:0;font-family:var(--font-serif);font-size:clamp(17px,1.5vw,20px);line-height:1.2;">Live · 70 min</dd></div>
       </dl>
@@ -266,7 +266,7 @@ details[open] .faq-plus{transform:rotate(45deg)}
             </div>
           </sc-for>
         </div>
-        <p style="margin:4px 0 0;font-size:14px;color:var(--fg-on-inverse-2);">Sunday, 29 November 2026 · 6:00 PM IST</p>
+        <p style="margin:4px 0 0;font-size:14px;color:var(--fg-on-inverse-2);">Sunday, 6 December 2026 · 6:00 PM IST</p>
       </div>
     </div>
 
@@ -323,7 +323,7 @@ details[open] .faq-plus{transform:rotate(45deg)}
         <div role="status" aria-live="polite" style="display:flex;flex-direction:column;gap:16px;padding:20px 0;">
           <span aria-hidden="true" style="width:48px;height:48px;border-radius:50%;background:color-mix(in oklch, var(--status-success) 14%, transparent);display:flex;align-items:center;justify-content:center;animation:wPop 360ms cubic-bezier(.23,1,.32,1) both;"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="var(--status-success)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5" style="stroke-dasharray:24;stroke-dashoffset:24;animation:wCheck 420ms cubic-bezier(.23,1,.32,1) 160ms forwards;"></path></svg></span>
           <p style="margin:0;font-size:14px;color:var(--status-success);">Payment successful · Seat reserved</p>
-          <p style="margin:0;font-family:var(--font-serif);font-size:30px;line-height:1.2;">See you on Sunday, 29 November.</p>
+          <p style="margin:0;font-family:var(--font-serif);font-size:30px;line-height:1.2;">See you on Sunday, 6 December.</p>
           <p style="margin:0;font-size:15px;font-weight:300;line-height:var(--leading-body);color:var(--fg-2);">Your receipt and joining link{{ kitNote }} are on their way to {{ email }}.</p>
           <p style="margin:8px 0 0;font-size:14px;color:var(--fg-2);">{{ redirectLabel }}</p>
           <a href="{{ homeUrl }}" target="_top" style="align-self:flex-start;display:inline-flex;align-items:center;min-height:48px;padding:0 28px;background:var(--action-primary);color:var(--action-on-primary);text-decoration:none;font-size:14px;letter-spacing:var(--tracking-button);border-radius:var(--radius-1);white-space:nowrap;" style-hover="background:var(--action-primary-hover)">Go to The Right Molecule now</a>
@@ -409,7 +409,7 @@ class Component extends DCLogic {
     this.pT1 = setTimeout(() => { this.setState({ pIdx: i + 1, pPhase: "pre" }); this.pT2 = setTimeout(() => { this.setState({ pPhase: "idle" }); this.pBusy = false; }, 30); }, 170);
   }
   HOME = (typeof window !== "undefined" && (window.innerWidth <= 640 || /[?&]frame/.test(location.search))) ? "The Right Molecule Mobile.dc.html" : "The Right Molecule Website.dc.html";
-  START = new Date("2026-11-29T18:00:00+05:30").getTime();
+  START = new Date("2026-12-06T18:00:00+05:30").getTime();
   timeline = [
     { min: 10, time: "10 min", session: "Biological foundations", outcome: "How your hormones and metabolism respond to daily life.", speaker: "Aaron" },
     { min: 15, time: "15 min", session: "Biology and psychology of nutrition", outcome: "Why cravings and eating patterns form, and what changes them.", speaker: "David" },
