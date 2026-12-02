@@ -308,7 +308,7 @@ function WorkshopBanner() {
 }
 function InnerAtlasSection() {
   const { Heading, Button } = DS; const Eyebrow = PlainEyebrow;
-  const meta = [['Date', 'Sunday, 6 December · 6:00 PM IST'], ['Duration', '70 minutes, live online'], ['In collaboration with', 'Plyolife'], ['Ticket', 'From ₹138']];
+  const meta = [['Date', 'Sunday, 6 December · 6:00 PM IST'], ['Duration', '70 minutes, live online'], ['In collaboration with', 'Plyolife'], ['Ticket', 'Complimentary']];
   const lbl = { fontSize: 14, color: 'var(--fg-3)' };
   return (
     <section id="inneratlas" style={{ background: 'var(--bg-sunken)', padding: 'var(--section-y) var(--gutter)' }}>
@@ -320,7 +320,7 @@ function InnerAtlasSection() {
         </Reveal>
         <Reveal delay={150}>
           <a href={WORKSHOP_URL} style={{ display: 'flex', flexDirection: 'column', gap: 22, padding: 'clamp(24px, 3vw, 36px)', background: 'var(--bg-page-raised)', border: '1px solid var(--border-hairline)', borderRadius: 'var(--radius-2)', color: 'var(--fg-1)', textDecoration: 'none', boxShadow: 'var(--shadow-product)' }}>
-            <span style={{ ...lbl, color: 'var(--fg-accent)' }}>Live workshop · Founding edition</span>
+            <span style={{ ...lbl, color: 'var(--fg-accent)' }}>Live workshop · Complimentary</span>
             <span style={{ fontFamily: 'var(--font-serif)', fontWeight: 500, fontSize: 'clamp(24px, 2.4vw, 30px)', lineHeight: 1.15, textWrap: 'balance' }}>You know what to do. <span style={{ fontStyle: 'normal',  fontWeight: 400 }}>This is why it's hard to do it.</span></span>
             <span style={{ fontSize: 15, fontWeight: 300, lineHeight: 1.6, color: 'var(--fg-2)', textWrap: 'pretty' }}>Learn how your biology connects nutrition, sleep, movement and stress, and leave with a plan you can test in your own week.</span>
             <dl style={{ margin: 0, display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 180px), 1fr))', gap: '14px 24px', paddingTop: 18, borderTop: '1px solid var(--border-hairline)' }}>

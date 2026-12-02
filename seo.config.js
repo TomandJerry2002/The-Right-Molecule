@@ -11,9 +11,9 @@ export const ROUTES = [
   {
     path: '/', source: 'Webinar.dc.html', hash: '',
     title: 'Beyond the Period · InnerAtlas × Plyolife live workshop · 6 December',
-    description: 'Is this normal, or have I just gotten used to it? 70 minutes on hormonal health and practical habits. Sunday 6 December, 6 PM IST, live online. From ₹138.',
+    description: 'Is this normal, or have I just gotten used to it? 70 minutes on hormonal health and practical habits. Sunday 6 December, 6 PM IST, live online. Complimentary for all.',
     priority: '1.0',
-    event: { name: 'You know what to do. This is why it’s hard to do it.', start: '2026-12-06T18:00:00+05:30', end: '2026-12-06T19:10:00+05:30', price: '138', currency: 'INR' }
+    event: { name: 'You know what to do. This is why it’s hard to do it.', start: '2026-12-06T18:00:00+05:30', end: '2026-12-06T19:10:00+05:30', price: '0', currency: 'INR' }
   },
   {
     path: '/products/', hidden: true, source: 'The Right Molecule Website.dc.html', hash: '#/products',

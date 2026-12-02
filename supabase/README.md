@@ -1,5 +1,18 @@
 # Supabase: Razorpay payments
 
+> **Payments are paused.** The workshop is currently complimentary: both webinar pages call `register`
+> instead of `create-order`, and sign-ups land in the `registrations` table (one row per email per event).
+> The Razorpay functions below are still deployed and untouched, ready for when paid tickets return.
+>
+> ```sh
+> npx supabase db push                                   # creates the registrations table
+> npx supabase functions deploy register --no-verify-jwt
+> ```
+>
+> See sign-ups in Supabase → Table Editor → `registrations`. No confirmation email is sent automatically;
+> joining links have to be emailed to that list before the session. `register` uses the same `ALLOWED_ORIGINS`
+> rule as `create-order` below.
+
 No-login checkout for the webinar pages (`public/Webinar.dc.html`, `public/Webinar Mobile.dc.html`).
 
 ```
