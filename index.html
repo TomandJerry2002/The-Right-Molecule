@@ -47,6 +47,8 @@ button:disabled{cursor:progress;opacity:.85}
 @keyframes trmBgIn{from{background-color:var(--from)}}
 @media (prefers-reduced-motion: reduce){*{animation-duration:.01ms!important;animation-delay:0ms!important;animation-timeline:auto!important}}
 details[open] .faq-plus{transform:rotate(45deg)}
+.hp-label{display:inline-block;max-width:0;opacity:0;overflow:hidden;white-space:nowrap;transition:max-width .35s cubic-bezier(.23,1,.32,1),margin-right .35s cubic-bezier(.23,1,.32,1),opacity .2s ease}
+.hp-zone:hover .hp-label,.hp-tab:focus-visible .hp-label{max-width:240px;margin-right:10px;opacity:1}
 </style>
 </helmet>
 <div style="font-family:var(--font-sans);color:var(--fg-1);min-height:100vh;display:flex;flex-direction:column;">
@@ -346,6 +348,55 @@ details[open] .faq-plus{transform:rotate(45deg)}
   </div>
 </div>
 </sc-if>
+<sc-if value="{{ hpTab }}" hint-placeholder-val="{{ false }}">
+<div class="hp-zone" style="position:fixed;right:0;bottom:0;z-index:140;padding:24px 16px max(16px,env(safe-area-inset-bottom)) 24px;">
+<button type="button" class="hp-tab" onClick="{{ openHp }}" aria-haspopup="dialog" aria-label="A first look at what's next" style="display:inline-flex;align-items:center;min-height:44px;min-width:44px;padding:0 15px;border:1px solid color-mix(in oklch, var(--trm-champagne) 45%, transparent);border-radius:var(--radius-pill);background:var(--trm-petrol-deep);color:var(--trm-ivory);font-family:var(--font-sans);font-size:14px;letter-spacing:var(--tracking-button);box-shadow:var(--shadow-product);cursor:pointer;animation:wPop .35s cubic-bezier(.23,1,.32,1) both;transition:background-color .2s ease, transform 160ms cubic-bezier(.23,1,.32,1);" style-hover="background:var(--trm-petrol)" style-active="transform:scale(.97)"><span class="hp-label" aria-hidden="true">A first look at what's next</span><svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" style="flex:none;"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></button>
+</div>
+</sc-if>
+<sc-if value="{{ hpOpen }}" hint-placeholder-val="{{ false }}">
+<div role="dialog" aria-modal="true" aria-labelledby="hp-title" style="position:fixed;inset:0;z-index:200;display:flex;align-items:center;justify-content:center;padding:clamp(12px,3vw,40px);">
+  <div onClick="{{ closeHp }}" aria-hidden="true" style="position:absolute;inset:0;background:color-mix(in oklch, var(--trm-petrol-deep) 62%, transparent);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);opacity:{{ hpOp }};transition:opacity .25s ease;"></div>
+  <div ref="{{ hpRef }}" tabIndex="-1" style="position:relative;width:min(460px,100%);max-height:100%;overflow:auto;overscroll-behavior:contain;background:#111111;color:#F2F2F2;font-family:var(--font-sans);border-radius:var(--radius-2);box-shadow:var(--shadow-product);outline:none;opacity:{{ hpOp }};transform:translateY({{ hpY }});transition:opacity .3s ease, transform .4s cubic-bezier(.23,1,.32,1);">
+    <div style="display:flex;flex-direction:column;gap:12px;padding:28px 22px 22px;background:var(--trm-ivory);color:var(--trm-ink);">
+      <p style="margin:0;padding-right:44px;font-size:12px;letter-spacing:.04em;text-transform:uppercase;color:var(--fg-2);">Science. Understanding. Everyday life.</p>
+      <h2 id="hp-title" style="margin:0;font-size:24px;font-weight:600;line-height:1.2;color:var(--trm-midnight-blue);text-wrap:balance;">Biology deserves a better understanding.</h2>
+      <p style="margin:0;font-size:15px;line-height:1.5;color:var(--trm-ink);text-wrap:pretty;">Bridging biological research and everyday health through scientific education and targeted nutrition.</p>
+      <p style="margin:0;font-size:13px;color:var(--trm-ocean-teal);">Starting with hormonal and metabolic health.</p>
+      <div style="margin-top:4px;display:flex;align-items:center;justify-content:center;min-height:44px;border-radius:8px;background:var(--trm-ocean-teal);color:var(--trm-ivory);font-size:15px;font-weight:600;">Discover InnerAtlas</div>
+    </div>
+    <div style="padding:24px 22px;">
+      <p style="margin:0 0 14px;font-size:17px;font-weight:600;">From the lab. To the body. To life.</p>
+      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,130px),1fr));gap:12px;">
+        <div style="display:flex;flex-direction:column;gap:6px;padding:14px;border:1px solid rgba(255,255,255,.16);border-radius:10px;">
+          <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" style="margin-bottom:8px;"><path d="M12 6.5C10 5 7 4.5 4 5v13c3-.5 6 0 8 1.5 2-1.5 5-2 8-1.5V5c-3-.5-6 0-8 1.5zM12 6.5v13"></path></svg>
+          <span style="font-size:15px;font-weight:600;">InnerAtlas</span>
+          <span style="font-size:13px;color:rgba(255,255,255,.72);">Understand your biology.</span>
+        </div>
+        <div style="display:flex;flex-direction:column;gap:6px;padding:14px;border:1px solid rgba(255,255,255,.16);border-radius:10px;">
+          <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" style="margin-bottom:8px;"><path d="M9 3h6M10 3v6L5 19a1.5 1.5 0 0 0 1.3 2h11.4A1.5 1.5 0 0 0 19 19l-5-10V3M7.5 14h9"></path></svg>
+          <span style="font-size:15px;font-weight:600;">Targeted nutrition</span>
+          <span style="font-size:13px;color:rgba(255,255,255,.72);">Science-led product development.</span>
+        </div>
+      </div>
+    </div>
+    <div style="padding:24px 22px;border-top:1px solid rgba(255,255,255,.12);">
+      <p style="margin:0 0 6px;font-size:17px;font-weight:600;">Better health education, together.</p>
+      <p style="margin:0 0 14px;font-size:13px;line-height:1.5;color:rgba(255,255,255,.8);">We welcome collaborations with healthcare professionals, institutions, educators and creators.</p>
+      <div style="display:flex;flex-direction:column;gap:8px;">
+        <div style="display:flex;align-items:center;gap:10px;min-height:48px;padding:0 14px;border:1px solid rgba(255,255,255,.16);border-radius:10px;font-size:14px;font-weight:600;">
+          <svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" style="flex:none;"><path d="M5 21V4h10v17M15 9h4v12M3 21h18M8 8h4M8 12h4M8 16h4"></path></svg>
+          <span style="flex:1;">Healthcare &amp; institutional partnerships</span>
+        </div>
+        <div style="display:flex;align-items:center;gap:10px;min-height:48px;padding:0 14px;border:1px solid rgba(255,255,255,.16);border-radius:10px;font-size:14px;font-weight:600;">
+          <svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" style="flex:none;"><circle cx="9" cy="8" r="3.5"></circle><path d="M2.5 20c.5-3.5 3.2-5.5 6.5-5.5s6 2 6.5 5.5M16 4.8a3.5 3.5 0 0 1 0 6.4M18 14.8c2 .7 3.2 2.5 3.5 5.2"></path></svg>
+          <span style="flex:1;">Creator &amp; community collaborations</span>
+        </div>
+      </div>
+    </div>
+    <button type="button" onClick="{{ closeHp }}" aria-label="Close" style="position:absolute;top:12px;right:12px;width:44px;height:44px;border:0;border-radius:50%;background:transparent;color:var(--trm-ink);cursor:pointer;display:flex;align-items:center;justify-content:center;transition:background-color .16s ease;" style-hover="background:color-mix(in oklch, var(--trm-ink) 8%, transparent)"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"></path></svg></button>
+  </div>
+</div>
+</sc-if>
 <footer style="display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px 24px;padding:28px var(--gutter);font-size:12px;color:var(--fg-3);">
   <span style="display:flex;flex-wrap:wrap;align-items:center;gap:8px 20px;"><span>© 2026 The Right Molecule</span><a href="{{ storyUrl }}" target="_top" style="color:var(--fg-2);">Our Story</a><a href="#speakers" style="color:var(--fg-2);">Facilitators</a><a href="#habit-kit" style="color:var(--fg-2);">Habit Kit</a><a href="#faq" style="color:var(--fg-2);">FAQ</a></span>
   <span style="max-width:70ch;">This workshop is educational and is not medical advice or a consultation. Please consult a qualified doctor about your health.</span>
@@ -401,9 +452,14 @@ class Component extends DCLogic {
   openSp = (k) => { clearTimeout(this.spT); if (this.state.sp === k && this.state.spIn) return this.closeSp(); if (!this._spPop) { const hh = { left: "#aaron", right: "#david" }[k]; try { if (location.hash !== hh) (location.hash === "#aaron" || location.hash === "#david" ? history.replaceState : history.pushState).call(history, { sp: 1 }, "", hh); } catch (e) {} } this._spFrom = document.activeElement; this.setState({ sp: k, spIn: false }); this.spT = setTimeout(() => { this.setState({ spIn: true }); this.spRef.current && this.spRef.current.focus({ preventScroll: true }); }, 20); };
   spRef = React.createRef();
   valueRef = (el) => { if (!el || this.vio || this.state.valueIn) return; if (!("IntersectionObserver" in window)) { this.setState({ valueIn: true }); return; } this.vio = new IntersectionObserver((es) => { if (es.some(e => e.isIntersecting)) { this.setState({ valueIn: true }); this.vio.disconnect(); } }, { threshold: 0.12 }); this.vio.observe(el); };
-  componentDidUpdate() { document.body.style.overflow = this.state.sp || this.state.kitOpen ? "hidden" : ""; }
+  hpRef = React.createRef();
+  // "A first look" pop-up (proposed homepage preview). Opens itself once per visit after 10s; the tab reopens it.
+  openHp = () => { if (this.state.hpOpen) return; clearTimeout(this.hpT); this._hpFrom = document.activeElement; try { sessionStorage.setItem("trm-hp-seen", "1"); } catch (e) {} this.setState({ hpOpen: true }, () => { requestAnimationFrame(() => this.setState({ hpIn: true })); setTimeout(() => this.hpRef.current && this.hpRef.current.focus({ preventScroll: true }), 50); }); };
+  closeHp = () => { this.setState({ hpIn: false }); clearTimeout(this.hpT); this.hpT = setTimeout(() => { this.setState({ hpOpen: false }); this._hpFrom && this._hpFrom.focus && this._hpFrom !== document.body && this._hpFrom.focus({ preventScroll: true }); }, 250); };
+  autoHp = () => { let seen = false; try { seen = sessionStorage.getItem("trm-hp-seen") === "1"; } catch (e) {} const a = document.activeElement; const busy = this.state.sp || this.state.kitOpen || this.state.step !== "form" || (a && /^(INPUT|TEXTAREA|SELECT)$/.test(a.tagName)); if (!seen && !busy) this.openHp(); };
+  componentDidUpdate() { document.body.style.overflow = this.state.sp || this.state.kitOpen || this.state.hpOpen ? "hidden" : ""; }
   closeSp = () => { if (!this._spPop && (location.hash === "#aaron" || location.hash === "#david")) { try { history.back(); return; } catch (e) {} } this.setState({ spIn: false }); clearTimeout(this.spT); this.spT = setTimeout(() => { this.setState({ sp: null }); this._spFrom && this._spFrom.focus && this._spFrom.focus({ preventScroll: true }); }, 300); };
-  onKey = (e) => { if (e.key !== "Escape") return; if (this.state.kitOpen) this.closeKit(); else if (this.state.sp) this.closeSp(); };
+  onKey = (e) => { if (e.key !== "Escape") return; if (this.state.hpOpen) this.closeHp(); else if (this.state.kitOpen) this.closeKit(); else if (this.state.sp) this.closeSp(); };
   componentDidMount() {
     this._onSpPop = () => { const k = location.hash === "#aaron" ? "left" : location.hash === "#david" ? "right" : null; this._spPop = true; if (k) { if (this.state.sp !== k || !this.state.spIn) this.openSp(k); } else if (this.state.sp) this.closeSp(); this._spPop = false; };
     window.addEventListener("popstate", this._onSpPop);
@@ -415,13 +471,14 @@ class Component extends DCLogic {
     window.addEventListener("scroll", this._onNavScroll, { passive: true }); this._onNavScroll();
     if (location.hash === "#aaron" || location.hash === "#david") setTimeout(this._onSpPop, 300);
     window.addEventListener("keydown", this.onKey);
+    this.hpAuto = setTimeout(this.autoHp, 10000);
     this.onResize = () => { const w = document.documentElement.clientWidth || window.innerWidth; if (w) this.setState({ vw: w }); };
     window.addEventListener("resize", this.onResize); this.onResize();
     this.ro = new ResizeObserver(this.onResize); this.ro.observe(document.documentElement);
     this.raf = setTimeout(() => this.setState({ entered: true }), 120);
     this.vFallback = setTimeout(() => { if (!this.vio) { const el = document.getElementById("value"); if (el) this.valueRef(el); else this.setState({ valueIn: true }); } }, 1500);
     this.clock = setInterval(() => this.setState({ now: Date.now() }), 1000); }
-  componentWillUnmount() { window.removeEventListener("scroll", this._onNavScroll); window.removeEventListener("hashchange", this._onKitHash); window.removeEventListener("popstate", this._onKitHash); clearTimeout(this.pT1); clearTimeout(this.pT2); this.vio && this.vio.disconnect(); clearTimeout(this.vFallback); document.body.style.overflow = ""; window.removeEventListener("popstate", this._onSpPop); window.removeEventListener("keydown", this.onKey); clearTimeout(this.spT); this.ro && this.ro.disconnect(); window.removeEventListener("resize", this.onResize); clearTimeout(this.raf); clearInterval(this.clock); clearInterval(this.t); clearTimeout(this.p); }
+  componentWillUnmount() { clearTimeout(this.hpAuto); clearTimeout(this.hpT); window.removeEventListener("scroll", this._onNavScroll); window.removeEventListener("hashchange", this._onKitHash); window.removeEventListener("popstate", this._onKitHash); clearTimeout(this.pT1); clearTimeout(this.pT2); this.vio && this.vio.disconnect(); clearTimeout(this.vFallback); document.body.style.overflow = ""; window.removeEventListener("popstate", this._onSpPop); window.removeEventListener("keydown", this.onKey); clearTimeout(this.spT); this.ro && this.ro.disconnect(); window.removeEventListener("resize", this.onResize); clearTimeout(this.raf); clearInterval(this.clock); clearInterval(this.t); clearTimeout(this.p); }
   // Supabase Edge Functions for this project (see supabase/README.md).
   // The workshop is complimentary for now: the form saves a free registration, no payment.
   FN_URL = "https://dlyhjxlhptfuxstfykkh.supabase.co/functions/v1";
@@ -502,6 +559,8 @@ class Component extends DCLogic {
           hasA: t.speaker !== "David", hasD: t.speaker !== "Aaron" };
       }), takeaways: this.takeaways, faqs: this.faqs, email, processing,
       figPos: wide ? "absolute" : "relative", figJustify: wide ? "space-between" : "center", figMarginT: wide ? "0" : "36px",
+      hpOpen: !!this.state.hpOpen, hpOp: this.state.hpIn ? 1 : 0, hpY: this.state.hpIn ? "0" : "16px", hpRef: this.hpRef, openHp: this.openHp, closeHp: this.closeHp,
+      hpTab: !this.state.hpOpen && !this.state.sp && !this.state.kitOpen,
       hasSpeaker: !!this.state.sp, isLeftSp: this.state.sp === "left", isRightSp: this.state.sp === "right", sp: this.speakers[this.state.sp] || this.speakers.left,
       spRef: this.spRef, reserveFromSp: (e) => { e.preventDefault(); clearTimeout(this.spT); try { history.replaceState(null, "", "#founding"); } catch (x) {} document.body.style.overflow = ""; this.setState({ sp: null, spIn: false }, () => { const el = document.getElementById("founding"); if (el) window.scrollTo({ top: el.getBoundingClientRect().top + window.scrollY, behavior: "smooth" }); }); }, openLeft: () => this.openSp("left"), openRight: () => this.openSp("right"), closeSpeaker: this.closeSp, stop: (e) => e.stopPropagation(),
       textOp: this.state.sp ? 0 : 1, textPe: this.state.sp ? "none" : "auto",
